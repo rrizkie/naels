@@ -1,6 +1,6 @@
 {
-  "short_name": "naels",
-  "name": "naels",
+  "short_name": "Naels Mates",
+  "name": "Naels Mates — Your Nails Soulmate",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,7 +20,7 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff",
-  "description": "life is too short for boring nails"
+  "theme_color": "#f5f0e6",
+  "background_color": "#f5f0e6",
+  "description": "Book your next nail appointment at a Naels Mates studio."
 }

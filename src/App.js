@@ -1,197 +1,134 @@
 import "./App.css";
-import { FaTiktok } from "react-icons/fa";
-// import { SiGmail } from "react-icons/si";
-// import { BsInstagram } from "react-icons/bs";
-import priceList from "../src/assets/naels-price.png";
-import priceList2 from "../src/assets/naels-price-2.png";
-import logo from "../src/assets/naels-logo.png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import {
+  FaArrowRight,
+  FaMapMarkerAlt,
+  FaTiktok,
+  FaTimes,
+  FaWhatsapp,
+} from "react-icons/fa";
 import va from "@vercel/analytics";
+import logo from "./assets/naels-logo.png";
+
+const branches = [
+  {
+    name: "Tebet",
+    phone: "6285183673980",
+    location:
+      "https://www.google.com/maps/place/Jl.+Pal+Batu+1+No.39,+RT.4%2FRW.4,+Menteng+Dalam,+Kec.+Tebet,+Kota+Jakarta+Selatan,+Daerah+Khusus+Ibukota+Jakarta+12870/@-6.227765,106.8443363,17z/data=!3m1!4b1!4m6!3m5!1s0x2e69f3921748e01d:0x54c60c14d125da02!8m2!3d-6.227765!4d106.846525!16s%2Fg%2F11csgfb3y_",
+  },
+  { name: "Cilandak", phone: "6285128023826", location: "https://maps.app.goo.gl/5332uGpMW1znsqFu8" },
+  { name: "Condet", phone: "6285121579595", location: "https://maps.app.goo.gl/F2irYgdPZauDN1ZY9" },
+  { name: "Pasar Santa", phone: "6287777282979", location: "https://maps.app.goo.gl/io7izM4dZWSWKnfm8" },
+  { name: "Benhil", phone: "6287825492053", location: "https://maps.app.goo.gl/NWEcNaqHqFFfFv3w7?g_st=ic" },
+  { name: "Depok", phone: "6285121102956", location: "https://maps.app.goo.gl/QMxF3d2MEBzrzTGt8?g_st=ic" },
+  { name: "Bekasi", phone: "6281917639594", location: "https://maps.app.goo.gl/jH6AvieSjj2zxLHS9?g_st=iw" },
+  { name: "Cibubur", phone: "6285121115816", location: "https://g.co/kgs/bcfxDr5" },
+  { name: "Bintaro", phone: "6281809871183", location: "https://maps.app.goo.gl/FMhYHsbAuNrXevL9A" },
+  { name: "Bogor", phone: "6287877138817", location: "https://maps.app.goo.gl/4WVXsFKuZg4TYULa7?g_st=ic" },
+  { name: "Kelapa Gading", phone: "6285111240358", location: "https://maps.app.goo.gl/pihC2eUdvH5jyXsVA" },
+  { name: "Meruya", phone: "62895328268296", location: "https://maps.app.goo.gl/8EyG7RKVdTYuSJkNA" },
+];
 
 function App() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [activeAction, setActiveAction] = useState(null);
 
-  const [isBookOptionOpen, setIsBookOptionOpen] = useState(false);
-  const [isLocationOptionOpen, setIsLocationOptionOpen] = useState(false);
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setActiveAction(null);
+    };
 
-  const branch = [
-    {
-      name: "Tebet",
-      phone: "6285183673980",
-      loc: "https://www.google.com/maps/place/Jl.+Pal+Batu+1+No.39,+RT.4%2FRW.4,+Menteng+Dalam,+Kec.+Tebet,+Kota+Jakarta+Selatan,+Daerah+Khusus+Ibukota+Jakarta+12870/@-6.227765,106.8443363,17z/data=!3m1!4b1!4m6!3m5!1s0x2e69f3921748e01d:0x54c60c14d125da02!8m2!3d-6.227765!4d106.846525!16s%2Fg%2F11csgfb3y_",
-    },
-    {
-      name: "Cilandak",
-      phone: "6285128023826",
-      loc: "https://maps.app.goo.gl/5332uGpMW1znsqFu8",
-    },
-    {
-      name: "Condet",
-      phone: "6285121579595",
-      loc: "https://maps.app.goo.gl/F2irYgdPZauDN1ZY9",
-    },
-    {
-      name: "Pasar Santa",
-      // phone: "6287795116456",
-      phone: "6287777282979",
-      loc: "https://maps.app.goo.gl/io7izM4dZWSWKnfm8",
-    },
-    {
-      name: "Benhil",
-      phone: "6287825492053",
-      // phone: "6285720810092",
-      loc: "https://maps.app.goo.gl/NWEcNaqHqFFfFv3w7?g_st=ic",
-    },
-    {
-      name: "Depok",
-      phone: "6285121102956",
-      // phone: "6287826002042",
-      loc: "https://maps.app.goo.gl/QMxF3d2MEBzrzTGt8?g_st=ic",
-    },
-    {
-      name: "Bekasi",
-      phone: "6281917639594",
-      loc: "https://maps.app.goo.gl/jH6AvieSjj2zxLHS9?g_st=iw",
-    },
-    {
-      name: "Cibubur",
-      // phone: "628179075816",
-      phone: "6285121115816",
-      loc: "https://g.co/kgs/bcfxDr5",
-    },
-    {
-      name: "Bintaro",
-      phone: "6281809871183",
-      loc: "https://maps.app.goo.gl/FMhYHsbAuNrXevL9A",
-    },
-    // {
-    //   name: "Bandung",
-    //   phone: "62895328268296",
-    //   loc: "https://maps.app.goo.gl/By2aqkgqV35btJEfA?g_st=ipc",
-    // },
-    {
-      name: "Bogor",
-      phone: "6287877138817",
-      loc: "https://maps.app.goo.gl/4WVXsFKuZg4TYULa7?g_st=ic",
-    },
-    {
-      name: "Kelapa Gading",
-      phone: "6285111240358",
-      loc: "https://maps.app.goo.gl/pihC2eUdvH5jyXsVA",
-    },
-    {
-      name: "Meruya",
-      phone: "62895328268296",
-      loc: "https://maps.app.goo.gl/8EyG7RKVdTYuSJkNA",
-    },
-  ];
+    document.body.style.overflow = activeAction ? "hidden" : "";
+    window.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [activeAction]);
+
+  const openLocations = (action) => {
+    setActiveAction(action);
+    va.track(action === "book" ? "Open booking branches" : "Open locations");
+  };
+
+  const actionLabel = activeAction === "book" ? "Book via WhatsApp" : "Open in Maps";
 
   return (
-    <div className="App">
-      <div className="container">
-        <div>
-          <div className="wrapper">
-            {/* <div className="logo">naels</div> */}
-            <img src={logo} alt="naels-mates" width={"70%"} />
-            <div style={{ marginTop: "10px" }}>your nails soulmate</div>
-          </div>
+    <main className="app-shell">
+      <section className="profile" aria-labelledby="tagline">
+        <img className="logo" src={logo} alt="Naels Mates" />
+        <p id="tagline">your nails soulmate</p>
 
-          <div className="menus">
-            <div
-              className="item"
-              onClick={() => setIsBookOptionOpen(!isBookOptionOpen)}
-            >
-              Book Appointment
-            </div>
-            {isBookOptionOpen && (
-              <div className="optionsWrapper">
-                {branch.map((el, i) => (
-                  <div
-                    key={i}
-                    className="options"
-                    onClick={() => {
-                      va.track("Book Appointment", { branch: el.name });
-                      // window.open("https://wa.me/6287703032019?text=");
-                      window.open(
-                        `https://api.whatsapp.com/send/?phone=${el.phone}`
-                      );
-                    }}
-                  >
-                    {el.name}
-                  </div>
-                ))}
-              </div>
-            )}
-            {/* <div
-              className="item"
-              onClick={() => {
-                va.track("Price List");
-                setIsOpen(true);
-              }}
-            >
-              Price List
-            </div> */}
-            <div
-              className="item"
-              onClick={() => setIsLocationOptionOpen(!isLocationOptionOpen)}
-            >
-              Location
-            </div>
-            {isLocationOptionOpen && (
-              <div className="optionsWrapper">
-                {branch.map((el, i) => (
-                  <div
-                    key={i}
-                    className="options"
-                    onClick={() => {
-                      va.track("Book Appointment", { branch: el.name });
-                      window.open(el.loc, "_blank");
-                    }}
-                  >
-                    {el.name}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="social">
-            <FaTiktok
-              color="black"
-              size={30}
-              onClick={() => {
-                va.track("Social Media", { platform: "Tiktok" });
-                window.open("https://www.tiktok.com/@naelsmates", "_blank");
-              }}
-            />
-            {/* <SiGmail
-              color="black"
-              size={30}
-              onClick={() => window.open("mailto:naelsmates@gmail.com")}
-            />
-  
-            <BsInstagram
-              color="black"
-              size={30}
-              onClick={() =>
-                window.open("https://www.instagram.com/naelsmates__/")
-              }
-            /> */}
-          </div>
+        <div className="actions">
+          <button className="action action-primary" type="button" onClick={() => openLocations("book")}>
+            <FaWhatsapp aria-hidden="true" /> Book appointment
+          </button>
+          <button className="action" type="button" onClick={() => openLocations("location")}>
+            <FaMapMarkerAlt aria-hidden="true" /> Find a studio
+          </button>
         </div>
 
-        {/* <div className="footer">
-          <text>life is too short for boring nails</text>
-        </div> */}
-      </div>
+        <a
+          className="social-link"
+          href="https://www.tiktok.com/@naelsmates"
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => va.track("Social Media", { platform: "Tiktok" })}
+          aria-label="Follow Naels Mates on TikTok"
+        >
+          <FaTiktok aria-hidden="true" /> @naelsmates
+        </a>
+      </section>
 
-      {isOpen && (
-        <div className="modal" onClick={() => setIsOpen(false)}>
-          <img src={priceList} alt="price-list" width={"100%"} />
-          <img src={priceList2} alt="price-list-2" width={"100%"} />
+      {activeAction && (
+        <div className="sheet-backdrop" role="presentation" onMouseDown={() => setActiveAction(null)}>
+          <section
+            className="location-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="sheet-title"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <div className="sheet-handle" aria-hidden="true" />
+            <div className="sheet-header">
+              <div>
+                <p>Choose your studio</p>
+                <h2 id="sheet-title">
+                  {activeAction === "book" ? "Book appointment" : "Find a studio"}
+                </h2>
+              </div>
+              <button className="close-button" type="button" onClick={() => setActiveAction(null)} aria-label="Close" autoFocus>
+                <FaTimes aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="branch-grid">
+              {branches.map((branch, index) => {
+                const href = activeAction === "book"
+                  ? `https://api.whatsapp.com/send/?phone=${branch.phone}`
+                  : branch.location;
+
+                return (
+                  <a
+                    className="branch-card"
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    key={branch.name}
+                    onClick={() => va.track(activeAction === "book" ? "Book Appointment" : "View Location", { branch: branch.name })}
+                  >
+                    <span className="branch-number">{String(index + 1).padStart(2, "0")}</span>
+                    <span><strong>{branch.name}</strong><small>{actionLabel}</small></span>
+                    <FaArrowRight aria-hidden="true" />
+                  </a>
+                );
+              })}
+            </div>
+          </section>
         </div>
       )}
-    </div>
+    </main>
   );
 }
 
