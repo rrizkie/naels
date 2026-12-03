@@ -17,17 +17,61 @@ const branches = [
     location:
       "https://www.google.com/maps/place/Jl.+Pal+Batu+1+No.39,+RT.4%2FRW.4,+Menteng+Dalam,+Kec.+Tebet,+Kota+Jakarta+Selatan,+Daerah+Khusus+Ibukota+Jakarta+12870/@-6.227765,106.8443363,17z/data=!3m1!4b1!4m6!3m5!1s0x2e69f3921748e01d:0x54c60c14d125da02!8m2!3d-6.227765!4d106.846525!16s%2Fg%2F11csgfb3y_",
   },
-  { name: "Cilandak", phone: "6285128023826", location: "https://maps.app.goo.gl/5332uGpMW1znsqFu8" },
-  { name: "Condet", phone: "6285121579595", location: "https://maps.app.goo.gl/F2irYgdPZauDN1ZY9" },
-  { name: "Pasar Santa", phone: "6287777282979", location: "https://maps.app.goo.gl/io7izM4dZWSWKnfm8" },
-  { name: "Benhil", phone: "6287825492053", location: "https://maps.app.goo.gl/NWEcNaqHqFFfFv3w7?g_st=ic" },
-  { name: "Depok", phone: "6285121102956", location: "https://maps.app.goo.gl/QMxF3d2MEBzrzTGt8?g_st=ic" },
-  { name: "Bekasi", phone: "6281917639594", location: "https://maps.app.goo.gl/jH6AvieSjj2zxLHS9?g_st=iw" },
-  { name: "Cibubur", phone: "6285121115816", location: "https://g.co/kgs/bcfxDr5" },
-  { name: "Bintaro", phone: "6281809871183", location: "https://maps.app.goo.gl/FMhYHsbAuNrXevL9A" },
-  { name: "Bogor", phone: "6287877138817", location: "https://maps.app.goo.gl/4WVXsFKuZg4TYULa7?g_st=ic" },
-  { name: "Kelapa Gading", phone: "6285111240358", location: "https://maps.app.goo.gl/pihC2eUdvH5jyXsVA" },
-  { name: "Meruya", phone: "62895328268296", location: "https://maps.app.goo.gl/8EyG7RKVdTYuSJkNA" },
+  {
+    name: "Cilandak",
+    phone: "6285128023826",
+    location: "https://maps.app.goo.gl/5332uGpMW1znsqFu8",
+  },
+  {
+    name: "Condet",
+    phone: "6285121579595",
+    location: "https://maps.app.goo.gl/F2irYgdPZauDN1ZY9",
+  },
+  {
+    name: "Pasar Santa",
+    phone: "6285889006958",
+    location: "https://maps.app.goo.gl/io7izM4dZWSWKnfm8",
+  },
+  {
+    name: "Benhil",
+    phone: "6287825492053",
+    location: "https://maps.app.goo.gl/NWEcNaqHqFFfFv3w7?g_st=ic",
+  },
+  {
+    name: "Depok",
+    phone: "6285121102956",
+    location: "https://maps.app.goo.gl/QMxF3d2MEBzrzTGt8?g_st=ic",
+  },
+  {
+    name: "Bekasi",
+    phone: "6281917639594",
+    location: "https://maps.app.goo.gl/jH6AvieSjj2zxLHS9?g_st=iw",
+  },
+  {
+    name: "Cibubur",
+    phone: "6285121115816",
+    location: "https://g.co/kgs/bcfxDr5",
+  },
+  {
+    name: "Bintaro",
+    phone: "6281809871183",
+    location: "https://maps.app.goo.gl/FMhYHsbAuNrXevL9A",
+  },
+  {
+    name: "Bogor",
+    phone: "6287877138817",
+    location: "https://maps.app.goo.gl/4WVXsFKuZg4TYULa7?g_st=ic",
+  },
+  {
+    name: "Kelapa Gading",
+    phone: "6285111240358",
+    location: "https://maps.app.goo.gl/pihC2eUdvH5jyXsVA",
+  },
+  {
+    name: "Meruya",
+    phone: "62895328268296",
+    location: "https://maps.app.goo.gl/8EyG7RKVdTYuSJkNA",
+  },
 ];
 
 function App() {
@@ -52,7 +96,8 @@ function App() {
     va.track(action === "book" ? "Open booking branches" : "Open locations");
   };
 
-  const actionLabel = activeAction === "book" ? "Book via WhatsApp" : "Open in Maps";
+  const actionLabel =
+    activeAction === "book" ? "Book via WhatsApp" : "Open in Maps";
 
   return (
     <main className="app-shell">
@@ -61,10 +106,18 @@ function App() {
         <p id="tagline">your nails soulmate</p>
 
         <div className="actions">
-          <button className="action action-primary" type="button" onClick={() => openLocations("book")}>
+          <button
+            className="action action-primary"
+            type="button"
+            onClick={() => openLocations("book")}
+          >
             <FaWhatsapp aria-hidden="true" /> Book appointment
           </button>
-          <button className="action" type="button" onClick={() => openLocations("location")}>
+          <button
+            className="action"
+            type="button"
+            onClick={() => openLocations("location")}
+          >
             <FaMapMarkerAlt aria-hidden="true" /> Find a studio
           </button>
         </div>
@@ -82,7 +135,11 @@ function App() {
       </section>
 
       {activeAction && (
-        <div className="sheet-backdrop" role="presentation" onMouseDown={() => setActiveAction(null)}>
+        <div
+          className="sheet-backdrop"
+          role="presentation"
+          onMouseDown={() => setActiveAction(null)}
+        >
           <section
             className="location-sheet"
             role="dialog"
@@ -95,19 +152,28 @@ function App() {
               <div>
                 <p>Choose your studio</p>
                 <h2 id="sheet-title">
-                  {activeAction === "book" ? "Book appointment" : "Find a studio"}
+                  {activeAction === "book"
+                    ? "Book appointment"
+                    : "Find a studio"}
                 </h2>
               </div>
-              <button className="close-button" type="button" onClick={() => setActiveAction(null)} aria-label="Close" autoFocus>
+              <button
+                className="close-button"
+                type="button"
+                onClick={() => setActiveAction(null)}
+                aria-label="Close"
+                autoFocus
+              >
                 <FaTimes aria-hidden="true" />
               </button>
             </div>
 
             <div className="branch-grid">
               {branches.map((branch, index) => {
-                const href = activeAction === "book"
-                  ? `https://api.whatsapp.com/send/?phone=${branch.phone}`
-                  : branch.location;
+                const href =
+                  activeAction === "book"
+                    ? `https://api.whatsapp.com/send/?phone=${branch.phone}`
+                    : branch.location;
 
                 return (
                   <a
@@ -116,10 +182,22 @@ function App() {
                     target="_blank"
                     rel="noreferrer"
                     key={branch.name}
-                    onClick={() => va.track(activeAction === "book" ? "Book Appointment" : "View Location", { branch: branch.name })}
+                    onClick={() =>
+                      va.track(
+                        activeAction === "book"
+                          ? "Book Appointment"
+                          : "View Location",
+                        { branch: branch.name },
+                      )
+                    }
                   >
-                    <span className="branch-number">{String(index + 1).padStart(2, "0")}</span>
-                    <span><strong>{branch.name}</strong><small>{actionLabel}</small></span>
+                    <span className="branch-number">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>
+                      <strong>{branch.name}</strong>
+                      <small>{actionLabel}</small>
+                    </span>
                     <FaArrowRight aria-hidden="true" />
                   </a>
                 );
